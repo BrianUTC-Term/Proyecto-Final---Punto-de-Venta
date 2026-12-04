@@ -64,6 +64,46 @@ namespace WinFormsApp1.Datos.Persistencia
             }
         }
 
+        // Trae la factura completa (fecha, cliente, productos y total) uniendo las 4 tablas.
+        public VentaCabecera ObtenerFactura(int ventaId)
+        {
+            const string sql = @"
+                SELECT v.id, v.fecha, v.total, c.nombre AS cliente_nombre,
+                       p.nombre AS producto_nombre, d.cantidad, d.precio_unitario
+                FROM venta_cabecera v
+                INNER JOIN clientes c ON c.id = v.cliente_id
+                INNER JOIN venta_detalle d ON d.venta_id = v.id
+                INNER JOIN productos p ON p.id = d.producto_id
+                WHERE v.id = @ventaId;";
+
+            var factura = new VentaCabecera();
+            using var conexion = new MySqlConnection(ConexionDb.CadenaConexion);
+            conexion.Open();
+
+            using var comando = new MySqlCommand(sql, conexion);
+            comando.Parameters.AddWithValue("@ventaId", ventaId);
+            using var reader = comando.ExecuteReader();
+            while (reader.Read())
+            {
+                if (factura.Id == 0)
+                {
+                    factura.Id = reader.GetInt32("id");
+                    factura.Fecha = reader.GetDateTime("fecha");
+                    factura.ClienteNombre = reader.GetString("cliente_nombre");
+                    factura.Total = reader.GetDecimal("total");
+                }
+
+                factura.Detalles.Add(new VentaDetalle
+                {
+                    ProductoNombre = reader.GetString("producto_nombre"),
+                    Cantidad = reader.GetInt32("cantidad"),
+                    PrecioUnitario = reader.GetDecimal("precio_unitario")
+                });
+            }
+
+            return factura;
+        }
+
         public List<VentaDetalle> ObtenerDetallesVendidos()
         {
             const string sql = @"

@@ -39,6 +39,8 @@ namespace WinFormsApp1.Negocio
             RepositorioFactory.Ventas.Registrar(venta);
         }
 
+        public static VentaCabecera ObtenerFactura(int ventaId) => RepositorioFactory.Ventas.ObtenerFactura(ventaId);
+
         public static List<VentaDetalle> ObtenerDetallesVendidos() => RepositorioFactory.Ventas.ObtenerDetallesVendidos();
 
         public static List<VentaCabecera> ObtenerVentasConCliente() => RepositorioFactory.Ventas.ObtenerVentasConCliente();

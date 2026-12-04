@@ -305,9 +305,16 @@ namespace WinFormsApp1.Formularios
             {
                 VentaNegocio.Registrar(venta);
 
+                var factura = VentaNegocio.ObtenerFactura(venta.Id);
+                string productos = string.Join("\n", factura.Detalles.Select(
+                    d => $"  {d.ProductoNombre}   x{d.Cantidad}   ${d.Subtotal:0.00}"));
+
                 MessageBox.Show(
-                    $"Factura generada. Total: ${venta.Total:0.00}",
-                    "Facturación",
+                    $"Fecha: {factura.Fecha:dd/MM/yyyy HH:mm}\n" +
+                    $"Cliente: {factura.ClienteNombre}\n\n" +
+                    $"Productos vendidos:\n{productos}\n\n" +
+                    $"Total: ${factura.Total:0.00}",
+                    "Factura",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 

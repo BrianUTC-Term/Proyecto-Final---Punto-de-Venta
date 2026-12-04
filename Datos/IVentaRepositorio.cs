@@ -7,6 +7,7 @@ namespace WinFormsApp1.Datos
     public interface IVentaRepositorio
     {
         void Registrar(VentaCabecera venta);
+        VentaCabecera ObtenerFactura(int ventaId);
         List<VentaDetalle> ObtenerDetallesVendidos();
         List<VentaCabecera> ObtenerVentasConCliente();
     }

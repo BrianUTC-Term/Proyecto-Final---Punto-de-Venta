@@ -36,4 +36,14 @@ public class Cliente
 
     public string Correo
     {
+        get => _correo;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("El correo es obligatorio.");
+
+            _correo = value.Trim();
+        }
+    }
+}
      

@@ -190,7 +190,7 @@ namespace WinFormsApp1.Formularios
         private void cboProducto_Format(object sender, ListControlConvertEventArgs e)
         {
             if (e.ListItem is Producto p)
-                e.Value = $"{p.Codigo} - {p.Nombre} - ${p.Precio:0.00} (Stock: {p.Stock})";
+                e.Value = $"{p.Codigo} - {p.Nombre} - ₡ {p.Precio:#,##0.00} (Stock: {p.Stock})";
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
@@ -267,12 +267,12 @@ namespace WinFormsApp1.Formularios
             dgvCarrito.Columns["ProductoNombre"].HeaderText = "Producto";
             dgvCarrito.Columns["PrecioUnitario"].HeaderText = "Precio unitario";
 
-            dgvCarrito.Columns["PrecioUnitario"].DefaultCellStyle.Format = "0.00";
-            dgvCarrito.Columns["Subtotal"].DefaultCellStyle.Format = "0.00";
+            dgvCarrito.Columns["PrecioUnitario"].DefaultCellStyle.Format = "₡ #,##0.00";
+            dgvCarrito.Columns["Subtotal"].DefaultCellStyle.Format = "₡ #,##0.00";
 
             decimal total = detalles.Sum(d => d.Subtotal);
 
-            lblTotal.Text = $"Total: ${total:0.00}";
+            lblTotal.Text = $"Total: ₡ {total:#,##0.00}";
         }
 
         private void btnFinalizar_Click(object sender, EventArgs e)
@@ -307,13 +307,13 @@ namespace WinFormsApp1.Formularios
 
                 var factura = VentaNegocio.ObtenerFactura(venta.Id);
                 string productos = string.Join("\n", factura.Detalles.Select(
-                    d => $"  {d.ProductoNombre}   x{d.Cantidad}   ${d.Subtotal:0.00}"));
+                    d => $"  {d.ProductoNombre}   x{d.Cantidad}   ₡ {d.Subtotal:#,##0.00}"));
 
                 MessageBox.Show(
                     $"Fecha: {factura.Fecha:dd/MM/yyyy HH:mm}\n" +
                     $"Cliente: {factura.ClienteNombre}\n\n" +
                     $"Productos vendidos:\n{productos}\n\n" +
-                    $"Total: ${factura.Total:0.00}",
+                    $"Total: ₡ {factura.Total:#,##0.00}",
                     "Factura",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);

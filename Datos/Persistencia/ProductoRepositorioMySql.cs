@@ -10,7 +10,7 @@ namespace WinFormsApp1.Datos.Persistencia
             const string sql = @"
                 SELECT id, codigo, nombre, descripcion, precio, stock
                 FROM productos
-                ORDER BY nombre;";
+                ORDER BY id;";
 
             var productos = new List<Producto>();
             using var connection = new MySqlConnection(ConexionDb.CadenaConexion);
@@ -45,7 +45,7 @@ namespace WinFormsApp1.Datos.Persistencia
                 SELECT id, codigo, nombre, descripcion, precio, stock
                 FROM productos
                 WHERE codigo LIKE @termino OR nombre LIKE @termino
-                ORDER BY nombre;";
+                ORDER BY id;";
 
             var productos = new List<Producto>();
             using var connection = new MySqlConnection(ConexionDb.CadenaConexion);

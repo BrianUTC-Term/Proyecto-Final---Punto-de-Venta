@@ -186,7 +186,7 @@
             lblPrecio.Name = "lblPrecio";
             lblPrecio.Size = new Size(43, 15);
             lblPrecio.TabIndex = 6;
-            lblPrecio.Text = "Precio:";
+            lblPrecio.Text = "Precio (₡):";
             // 
             // nudPrecio
             // 

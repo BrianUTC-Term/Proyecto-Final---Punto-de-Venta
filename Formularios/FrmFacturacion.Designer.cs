@@ -228,7 +228,7 @@
             lblTotal.Name = "lblTotal";
             lblTotal.Size = new Size(66, 15);
             lblTotal.TabIndex = 5;
-            lblTotal.Text = "Total: $0.00";
+            lblTotal.Text = "Total: ₡ 0.00";
             // 
             // btnFinalizar
             // 

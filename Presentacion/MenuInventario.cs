@@ -92,7 +92,7 @@ namespace WinFormsApp1.Presentacion
                 return;
             }
             foreach (var p in productos)
-                Console.WriteLine($"[{p.Id}] {p.Codigo} - {p.Nombre} - ${p.Precio:0.00} - Stock: {p.Stock}");
+                Console.WriteLine($"[{p.Id}] {p.Codigo} - {p.Nombre} - ₡ {p.Precio:#,##0.00} - Stock: {p.Stock}");
         }
 
         private static void AgregarProducto()
@@ -104,7 +104,7 @@ namespace WinFormsApp1.Presentacion
             string nombre = (Console.ReadLine() ?? "").Trim();
             Console.Write("Descripcion: ");
             string descripcion = (Console.ReadLine() ?? "").Trim();
-            Console.Write("Precio: ");
+            Console.Write("Precio (₡): ");
             decimal.TryParse(Console.ReadLine(), out decimal precio);
             Console.Write("Stock: ");
             int.TryParse(Console.ReadLine(), out int stock);
@@ -147,7 +147,7 @@ namespace WinFormsApp1.Presentacion
             string nombre = Console.ReadLine() ?? "";
             Console.Write($"Descripcion [{producto.Descripcion}]: ");
             string descripcion = Console.ReadLine() ?? "";
-            Console.Write($"Precio [{producto.Precio}]: ");
+            Console.Write($"Precio (₡) [{producto.Precio:#,##0.00}]: ");
             string precioTexto = Console.ReadLine() ?? "";
             Console.Write($"Stock [{producto.Stock}]: ");
             string stockTexto = Console.ReadLine() ?? "";

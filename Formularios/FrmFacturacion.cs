@@ -324,6 +324,8 @@ namespace WinFormsApp1.Formularios
 
                 CargarProductos();
                 MostrarCarrito();
+                
+                FrmFactura.Muestran(this, factura.Id);
             }
             catch (NegocioException ex)
             {

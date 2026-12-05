@@ -58,6 +58,7 @@
             // 
             grpCliente.Controls.Add(cboCliente);
             grpCliente.Controls.Add(btnNuevoCliente);
+            grpCliente.ForeColor = Color.Snow;
             grpCliente.Location = new Point(12, 12);
             grpCliente.Name = "grpCliente";
             grpCliente.Size = new Size(660, 60);
@@ -105,6 +106,7 @@
             grpProducto.Controls.Add(lblCantidad);
             grpProducto.Controls.Add(nudCantidad);
             grpProducto.Controls.Add(btnAgregar);
+            grpProducto.ForeColor = SystemColors.Control;
             grpProducto.Location = new Point(12, 80);
             grpProducto.Name = "grpProducto";
             grpProducto.Size = new Size(660, 95);
@@ -195,6 +197,7 @@
             lblCarrito.Size = new Size(46, 15);
             lblCarrito.TabIndex = 2;
             lblCarrito.Text = "Carrito:";
+            lblCarrito.Click += lblCarrito_Click;
             // 
             // dgvCarrito
             // 
@@ -226,7 +229,7 @@
             lblTotal.AutoSize = true;
             lblTotal.Location = new Point(160, 440);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(66, 15);
+            lblTotal.Size = new Size(69, 15);
             lblTotal.TabIndex = 5;
             lblTotal.Text = "Total: ₡ 0.00";
             // 

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
+	 <DefaultItemExcludes>$(DefaultItemExcludes);WinFormsApp1\**</DefaultItemExcludes>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -26,5 +27,18 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Remove="Formularios\*.Ajuste.resx" />
+    <None Include="Formularios\*.Ajuste.resx" />
+  </ItemGroup>
+	
+	<ItemGroup>
+		<EmbeddedResource Remove="Formularios\*.Ajuste.resx" />
+		<EmbeddedResource Remove="Formularios\*.Facturas.resx" />
+		<None Include="Formularios\*.Ajuste.resx" />
+		<None Include="Formularios\*.Facturas.resx" />
+	</ItemGroup>
+
 
 </Project>

@@ -44,8 +44,8 @@ namespace WinFormsApp1
             ConfigurarBoton(btnClientes, 70, 285);
             btnClientes.Text = "Clientes";
 
-            ConfigurarBoton(btnEstadisticas, 410, 285);
-            btnEstadisticas.Text = "Estadísticas";
+            ConfigurarBoton(btnReportes, 410, 285);
+            btnReportes.Text = "Reportes";
 
             ConfigurarBoton(btnSalir, 290, 405);
             btnSalir.Text = "Salir";

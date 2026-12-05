@@ -32,7 +32,7 @@
             btnFacturacion = new Button();
             btnProductos = new Button();
             btnClientes = new Button();
-            btnEstadisticas = new Button();
+            btnReportes = new Button();
             btnSalir = new Button();
             picLogo = new PictureBox();
             texto_mini = new Label();
@@ -78,15 +78,15 @@
             btnClientes.UseVisualStyleBackColor = true;
             btnClientes.Click += btnClientes_Click;
             // 
-            // btnEstadisticas
+            // btnReportes
             // 
-            btnEstadisticas.Location = new Point(430, 317);
-            btnEstadisticas.Name = "btnEstadisticas";
-            btnEstadisticas.Size = new Size(240, 35);
-            btnEstadisticas.TabIndex = 4;
-            btnEstadisticas.Text = "Estadísticas";
-            btnEstadisticas.UseVisualStyleBackColor = true;
-            btnEstadisticas.Click += btnEstadisticas_Click;
+            btnReportes.Location = new Point(430, 317);
+            btnReportes.Name = "btnReportes";
+            btnReportes.Size = new Size(240, 35);
+            btnReportes.TabIndex = 4;
+            btnReportes.Text = "Reportes";
+            btnReportes.UseVisualStyleBackColor = true;
+            btnReportes.Click += btnEstadisticas_Click;
             // 
             // btnSalir
             // 
@@ -133,7 +133,7 @@
             Controls.Add(texto_mini);
             Controls.Add(picLogo);
             Controls.Add(btnSalir);
-            Controls.Add(btnEstadisticas);
+            Controls.Add(btnReportes);
             Controls.Add(btnClientes);
             Controls.Add(btnProductos);
             Controls.Add(btnFacturacion);
@@ -155,7 +155,7 @@
         private Button btnFacturacion;
         private Button btnProductos;
         private Button btnClientes;
-        private Button btnEstadisticas;
+        private Button btnReportes;
         private Button btnSalir;
         private PictureBox picLogo;
         private Label texto_mini;

@@ -44,7 +44,7 @@
             btnMasVendidos.Name = "btnMasVendidos";
             btnMasVendidos.Size = new Size(180, 35);
             btnMasVendidos.TabIndex = 0;
-            btnMasVendidos.Text = "Productos más vendidos";
+            btnMasVendidos.Text = "Ventas";
             btnMasVendidos.UseVisualStyleBackColor = true;
             btnMasVendidos.Click += btnMasVendidos_Click;
             // 
@@ -124,7 +124,7 @@
             MinimizeBox = false;
             Name = "FrmEstadisticas";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Estadísticas";
+            Text = "Reportes";
             Load += FrmEstadisticas_Load;
             ((System.ComponentModel.ISupportInitialize)picEstadisitica).EndInit();
             ResumeLayout(false);

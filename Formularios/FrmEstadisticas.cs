@@ -78,7 +78,7 @@ namespace WinFormsApp1.Formularios
         // Producto mas vendido: se agrupan con LINQ todos los detalles de venta
         private void btnMasVendidos_Click(object sender, EventArgs e)
         {
-            lblResultado.Text = "Productos más vendidos";
+            lblResultado.Text = "Ventas";
             lstResultados.Items.Clear();
 
             try

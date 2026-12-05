@@ -324,7 +324,7 @@ namespace WinFormsApp1.Formularios
 
                 CargarProductos();
                 MostrarCarrito();
-                
+
                 FrmFactura.Muestran(this, factura.Id);
             }
             catch (NegocioException ex)
@@ -365,6 +365,11 @@ namespace WinFormsApp1.Formularios
         }
 
         private void grpProducto_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCarrito_Click(object sender, EventArgs e)
         {
 
         }

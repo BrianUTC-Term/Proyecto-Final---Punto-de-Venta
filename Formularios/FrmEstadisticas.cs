@@ -174,7 +174,8 @@ namespace WinFormsApp1.Formularios
 
         private void FrmEstadisticas_Load(object sender, EventArgs e)
         {
-
+            // Botones para abrir facturas y descargar el listado (FrmEstadisticas.Reportes.cs)
+            AgreganBotonesReporte();
         }
 
         //Evento del clic sobre el logo

@@ -21,6 +21,7 @@ namespace WinFormsApp1.Formularios
         private readonly Button btnSiguiente = new();
         private readonly Button btnImprimir = new();
         private readonly Button btnPdf = new();
+        private readonly Button btnExcel = new();
         private readonly Button btnCerrar = new();
 
         private static readonly Color Azul = Color.FromArgb(37, 99, 235);
@@ -100,12 +101,14 @@ namespace WinFormsApp1.Formularios
             ConfiguranBoton(btnSiguiente, "Siguiente ►", 350);
             ConfiguranBoton(btnImprimir, "Imprimir", 460);
             ConfiguranBoton(btnPdf, "Guardar PDF", 570);
-            ConfiguranBoton(btnCerrar, "Cerrar", 680);
+            ConfiguranBoton(btnExcel, "Guardar Excel", 680);
+            ConfiguranBoton(btnCerrar, "Cerrar", 790);
 
             btnAnterior.Click += (s, e) => Navegan(-1);
             btnSiguiente.Click += (s, e) => Navegan(1);
             btnImprimir.Click += (s, e) => Imprimen();
             btnPdf.Click += (s, e) => GuardanPdf();
+            btnExcel.Click += (s, e) => GuardanExcel();
             btnCerrar.Click += (s, e) => Close();
 
             pnlSuperior.Controls.Add(lblNumero);
@@ -113,6 +116,7 @@ namespace WinFormsApp1.Formularios
             pnlSuperior.Controls.Add(btnSiguiente);
             pnlSuperior.Controls.Add(btnImprimir);
             pnlSuperior.Controls.Add(btnPdf);
+            pnlSuperior.Controls.Add(btnExcel);
             pnlSuperior.Controls.Add(btnCerrar);
 
             vista.Dock = DockStyle.Fill;
@@ -231,6 +235,39 @@ namespace WinFormsApp1.Formularios
             {
                 MessageBox.Show(
                     "No se pudo guardar el PDF: " + ex.Message,
+                    "Factura",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // Guarda la factura actual en un archivo de Excel (.xlsx)
+        private void GuardanExcel()
+        {
+            using var dialogo = new SaveFileDialog
+            {
+                Filter = "Libro de Excel (*.xlsx)|*.xlsx",
+                FileName = $"Factura {Numero(factura.Id)}.xlsx",
+                DefaultExt = "xlsx"
+            };
+
+            if (dialogo.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            try
+            {
+                ExportadorFacturas.ExcelFactura(factura, dialogo.FileName);
+
+                MessageBox.Show(
+                    "Factura guardada correctamente.",
+                    "Factura",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "No se pudo guardar el Excel: " + ex.Message,
                     "Factura",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);

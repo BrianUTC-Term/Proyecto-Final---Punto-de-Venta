@@ -75,7 +75,7 @@ namespace WinFormsApp1.Formularios
         }
 
 
-        // Producto mas vendido: se agrupan con LINQ todos los detalles de venta
+        // Ventas: muestra facturas registradas con número, fecha, cliente y total.
         private void btnMasVendidos_Click(object sender, EventArgs e)
         {
             lblResultado.Text = "Ventas";
@@ -83,21 +83,22 @@ namespace WinFormsApp1.Formularios
 
             try
             {
-                var top = VentaNegocio.ObtenerDetallesVendidos()
-                    .GroupBy(d => d.ProductoNombre)
-                    .Select(g => new { Producto = g.Key, Total = g.Sum(x => x.Cantidad) })
-                    .OrderByDescending(x => x.Total)
-                    .Take(5)
+                var ventas = VentaNegocio.ObtenerVentasConCliente()
+                    .OrderBy(v => v.Id)
                     .ToList();
 
-                if (top.Count == 0)
+                if (ventas.Count == 0)
                 {
-                    lstResultados.Items.Add("Aún no hay ventas registradas.");
+                    lstResultados.Items.Add("Aún no hay facturas registradas.");
                     return;
                 }
-
-                foreach (var item in top)
-                    lstResultados.Items.Add($"{item.Producto}: {item.Total} unidades vendidas");
+                
+                foreach (var venta in ventas)
+                {
+                    lstResultados.Items.Add(
+                    /*$"Factura #{venta.Id:D4} | Fecha: {venta.Fecha:dd/MM/yyyy HH:mm} | Cliente: {venta.ClienteNombre} | Total: ₡ {venta.Total:#,##0.00}");*/
+                    $"{venta.Id:D4} | {venta.Fecha:dd/MM/yyyy} | {venta.ClienteNombre} | ₡ {venta.Total:#,##0.00}");
+                }
             }
             catch (Exception ex)
             {

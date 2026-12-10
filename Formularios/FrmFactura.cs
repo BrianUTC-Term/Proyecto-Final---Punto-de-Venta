@@ -335,9 +335,9 @@ namespace WinFormsApp1.Formularios
                     new RectangleF(izq + 8, y, colCant - izq - 16, alto), izquierda);
                 g.DrawString(d.Cantidad.ToString(), fNormal, negro,
                     new RectangleF(colCant, y, colPrecio - colCant - 8, alto), derecha);
-                g.DrawString($"₡ {d.PrecioUnitario:#,##0.00}", fNormal, negro,
+                g.DrawString(d.PrecioUnitario.ToString("C2"), fNormal, negro,
                     new RectangleF(colPrecio, y, colSub - colPrecio - 8, alto), derecha);
-                g.DrawString($"₡ {d.Subtotal:#,##0.00}", fNormal, negro,
+                g.DrawString(d.Subtotal.ToString("C2"), fNormal, negro,
                     new RectangleF(colSub, y, der - colSub - 8, alto), derecha);
 
                 y += alto;
@@ -359,7 +359,7 @@ namespace WinFormsApp1.Formularios
             g.FillRectangle(banda, der - anchoCaja, y, anchoCaja, 48);
             g.DrawString("TOTAL", fNegrita, blanco,
                 new RectangleF(der - anchoCaja + 14, y, 90, 48), izquierda);
-            g.DrawString($"₡ {factura.Total:#,##0.00}", fTotal, blanco,
+            g.DrawString(factura.Total.ToString("C2"), fTotal, blanco,
                 new RectangleF(der - anchoCaja, y, anchoCaja - 14, 48), derecha);
 
             var centro = new StringFormat { Alignment = StringAlignment.Center };

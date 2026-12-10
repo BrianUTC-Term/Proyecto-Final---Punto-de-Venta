@@ -138,7 +138,7 @@ namespace WinFormsApp1.Presentacion
             }
 
             for (int i = 0; i < productos.Count; i++)
-                Console.WriteLine($"{i + 1}. {productos[i].Nombre} - ₡ {productos[i].Precio:#,##0.00} (Stock: {productos[i].Stock})");
+                Console.WriteLine($"{i + 1}. {productos[i].Nombre} - {productos[i].Precio:C2} (Stock: {productos[i].Stock})");
             Console.Write("Selecciona un producto (0 para cancelar): ");
 
             if (!int.TryParse(Console.ReadLine(), out int indice) || indice == 0)
@@ -209,9 +209,9 @@ namespace WinFormsApp1.Presentacion
             {
                 decimal subtotal = detalles[i].Cantidad * detalles[i].PrecioUnitario;
                 total += subtotal;
-                Console.WriteLine($"{i + 1}. {detalles[i].ProductoNombre} x{detalles[i].Cantidad} - ₡ {subtotal:#,##0.00}");
+                Console.WriteLine($"{i + 1}. {detalles[i].ProductoNombre} x{detalles[i].Cantidad} - {subtotal:C2}");
             }
-            Console.WriteLine($"TOTAL: ₡ {total:#,##0.00}");
+            Console.WriteLine($"TOTAL: {total:C2}");
         }
 
         private static bool FinalizarVenta(Cliente cliente, List<VentaDetalle> detalles)
@@ -227,7 +227,7 @@ namespace WinFormsApp1.Presentacion
             {
                 VentaNegocio.Registrar(venta);
                 Console.WriteLine();
-                Console.WriteLine($"Factura generada. Total: ₡ {venta.Total:#,##0.00}");
+                Console.WriteLine($"Factura generada. Total: {venta.Total:C2}");
                 return true;
             }
             catch (NegocioException ex)

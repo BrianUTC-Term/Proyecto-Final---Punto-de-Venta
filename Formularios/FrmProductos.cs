@@ -159,7 +159,7 @@ namespace WinFormsApp1.Formularios
                 dgvProductos.DataSource =
                     ProductoNegocio.Buscar(txtBuscar.Text.Trim());
 
-                dgvProductos.Columns["Precio"].DefaultCellStyle.Format = "₡ #,##0.00";
+                dgvProductos.Columns["Precio"].DefaultCellStyle.Format = "C2";
 
                 dgvProductos.ClearSelection();
             }

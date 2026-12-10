@@ -96,8 +96,8 @@ namespace WinFormsApp1.Formularios
                 foreach (var venta in ventas)
                 {
                     lstResultados.Items.Add(
-                    /*$"Factura #{venta.Id:D4} | Fecha: {venta.Fecha:dd/MM/yyyy HH:mm} | Cliente: {venta.ClienteNombre} | Total: ₡ {venta.Total:#,##0.00}");*/
-                    $"{venta.Id:D4} | {venta.Fecha:dd/MM/yyyy} | {venta.ClienteNombre} | ₡ {venta.Total:#,##0.00}");
+                    /*$"Factura #{venta.Id:D4} | Fecha: {venta.Fecha:dd/MM/yyyy HH:mm} | Cliente: {venta.ClienteNombre} | Total: {venta.Total:C2}");*/
+                    $"{venta.Id:D4} | {venta.Fecha:dd/MM/yyyy} | {venta.ClienteNombre} | {venta.Total:C2}");
                 }
             }
             catch (Exception ex)
